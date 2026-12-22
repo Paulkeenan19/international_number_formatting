@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<!--------------------------------------------------
+- Title: E.164 telephone number formatting
+- Author: Paul Keenan
+- Date: 2026/11/24
+- Purpose: To format, validate and verify numbers according to E.164
+-------------------------------------------------->
+
+<head>
+    <title>International Telephone Input</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <form id="login" onsubmit="process(event)">
+            <p>Enter phone number in international format</p>
+            <input id="phone" type="tel" name="phone" />
+            <input type="submit" class="btn" value="Verify" />
+        </form>
+        <div class="alert alert-info" style="display: none;"></div>
+    </div>
+</body>
+<script>
+    function getIp(callback) {
+
+        console.log("getIp was called");
+
+        const TOKEN = '0ed5ef039f075b';
+        const url = 'https://api.ipinfo.io/lite/me?token=0ed5ef039f075b';
+
+
+        fetch(url, {
+            headers: {
+                "Accept": "application/json"
+            }
+        })
+            .then(function (response) {
+                if (!response.ok) {
+                    throw new Error("HTTP " + resp.status);
+                }
+                return response.json();
+            })
+            .then(function (data) {
+                console.log("IPInfo response:", data.country_code);
+                callback(data.country_code || "IE");
+            })
+            .catch(function (err) {
+                console.error("IPInfo error:", err);
+
+                callback("IE");
+            });
+
+    }
+
+
+    const phoneInputField = document.querySelector("#phone");
+
+    const phoneInput = window.intlTelInput(phoneInputField, {
+        //initialCountry: "IE",
+        preferredCountries: ["ie","gb"],
+        //geoIpLookup: getIp,
+        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js",
+    });
+
+
+    const info = document.querySelector(".alert-info");
+
+    function process(event) {
+        event.preventDefault();
+        info.style.display = "";
+
+        const phoneNumber = phoneInput.getNumber();
+
+        //ADD VALIDATION
+
+        info.innerHTML = "Validated :)";
+    }
+</script>
+
+</html>
